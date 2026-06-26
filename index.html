@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auralux Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="dark-pro" class="is-loading">
+    <div class="loading-screen" id="loadingScreen" aria-label="Loading Auralux Studio">
+      <div class="loading-brand">
+        <p class="eyebrow">Powered by Mgosi Music</p>
+        <h1>Auralux Studio</h1>
+        <div class="loading-track" aria-hidden="true">
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Powered by Mgosi Music</p>
+          <h1>Auralux Studio</h1>
+        </div>
+        <div class="top-actions">
+          <div class="theme-switch" aria-label="Theme switcher">
+            <button id="darkThemeBtn" class="active" type="button">Dark Pro</button>
+            <button id="lightThemeBtn" type="button">Titanium</button>
+          </div>
+          <div class="status-pill" id="statusPill">Load stems to begin</div>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="control-panel" aria-label="Project controls">
+          <div class="phase-card active">
+            <p class="eyebrow">Phase 1</p>
+            <h2>Mix vocals and beat</h2>
+          </div>
+
+          <div class="upload-grid">
+            <label class="upload-box compact" for="vocalFile">
+              <span class="upload-icon">+</span>
+              <span class="upload-title" id="vocalName">Vocal stem</span>
+              <span class="upload-copy">Lead vocal or vocal bus</span>
+              <input id="vocalFile" type="file" accept="audio/*" />
+            </label>
+
+            <label class="upload-box compact" for="beatFile">
+              <span class="upload-icon">+</span>
+              <span class="upload-title" id="beatName">Beat stem</span>
+              <span class="upload-copy">Instrumental or beat</span>
+              <input id="beatFile" type="file" accept="audio/*" />
+            </label>
+          </div>
+
+          <label class="upload-box compact secondary" for="mixRefFile">
+            <span class="upload-title" id="mixRefName">Mix reference track</span>
+            <span class="upload-copy">Optional song reference for vocal/beat balance</span>
+            <input id="mixRefFile" type="file" accept="audio/*" />
+          </label>
+
+          <div class="field-stack">
+            <label for="genreSelect">Genre</label>
+            <select id="genreSelect">
+              <option value="hiphop">Hip-hop / Rap</option>
+              <option value="rnb">R&B</option>
+              <option value="pop">Pop</option>
+              <option value="electronic">Electronic</option>
+              <option value="rock">Rock</option>
+            </select>
+          </div>
+
+          <div class="slider-grid">
+            <label>
+              <span>Vocal level</span>
+              <input id="vocalLevel" type="range" min="-12" max="9" step="0.5" value="0" />
+              <output id="vocalLevelOut">0 dB</output>
+            </label>
+            <label>
+              <span>Beat level</span>
+              <input id="beatLevel" type="range" min="-12" max="9" step="0.5" value="-2" />
+              <output id="beatLevelOut">-2 dB</output>
+            </label>
+            <label>
+              <span>Vocal polish</span>
+              <input id="vocalPolish" type="range" min="0" max="100" step="1" value="55" />
+              <output id="vocalPolishOut">55</output>
+            </label>
+            <label>
+              <span>Beat warmth</span>
+              <input id="beatWarmth" type="range" min="0" max="100" step="1" value="45" />
+              <output id="beatWarmthOut">45</output>
+            </label>
+          </div>
+
+          <div class="field-stack">
+            <label for="mixStyleInput">Mix style or song reference</label>
+            <textarea id="mixStyleInput" rows="3" placeholder="Example: vocal up-front like a modern Drake mix, beat still hard but not covering the words"></textarea>
+          </div>
+
+          <div class="button-row">
+            <button id="mixBtn" class="primary" type="button" disabled>Build mix</button>
+            <button id="analyzeMixBtn" type="button" disabled>Analyze mix</button>
+          </div>
+
+          <div class="phase-card">
+            <p class="eyebrow">Phase 2</p>
+            <h2>Master finished mix</h2>
+          </div>
+
+          <label class="upload-box compact secondary" for="masterRefFile">
+            <span class="upload-title" id="masterRefName">Master reference track</span>
+            <span class="upload-copy">Optional song reference for final loudness/tone</span>
+            <input id="masterRefFile" type="file" accept="audio/*" />
+          </label>
+
+          <div class="field-stack">
+            <label for="targetSelect">Release target</label>
+            <select id="targetSelect">
+              <option value="-14">Streaming balanced (-14 LUFS)</option>
+              <option value="-12">Modern loud (-12 LUFS)</option>
+              <option value="-10">Club / aggressive (-10 LUFS)</option>
+              <option value="-16">Open / dynamic (-16 LUFS)</option>
+            </select>
+          </div>
+
+          <div class="slider-grid">
+            <label>
+              <span>Master energy</span>
+              <input id="masterEnergy" type="range" min="0" max="100" step="1" value="62" />
+              <output id="masterEnergyOut">62</output>
+            </label>
+            <label>
+              <span>Air</span>
+              <input id="masterAir" type="range" min="0" max="100" step="1" value="52" />
+              <output id="masterAirOut">52</output>
+            </label>
+          </div>
+
+          <div class="field-stack">
+            <label for="masterStyleInput">Master style or song reference</label>
+            <textarea id="masterStyleInput" rows="3" placeholder="Example: loud and glossy, but keep punch like the reference"></textarea>
+          </div>
+
+          <div class="button-row">
+            <button id="masterBtn" class="primary" type="button" disabled>Master mix</button>
+          </div>
+        </aside>
+
+        <section class="main-panel" aria-label="Mixing and mastering workspace">
+          <div class="transport">
+            <button id="playVocalBtn" type="button" disabled>Vocal</button>
+            <button id="playBeatBtn" type="button" disabled>Beat</button>
+            <button id="playMixBtn" type="button" disabled>Mix</button>
+            <button id="playMasterBtn" type="button" disabled>Master</button>
+            <button id="stopBtn" type="button" disabled>Stop</button>
+            <a id="downloadMixLink" class="download disabled" download="auralux-mix.wav">Download mix</a>
+            <a id="downloadMasterLink" class="download disabled" download="auralux-master.wav">Download master</a>
+          </div>
+
+          <div class="session-strip" id="demoSessionStrip">
+            <div>
+              <p class="eyebrow">Demo session</p>
+              <h2>Midnight Vocal Polish</h2>
+            </div>
+            <div class="session-tags">
+              <span>Vocal bus</span>
+              <span>Beat stem</span>
+              <span>Mix ref</span>
+              <span>Master ref</span>
+            </div>
+          </div>
+
+          <canvas id="waveformCanvas" width="1400" height="320" aria-label="Audio waveform"></canvas>
+
+          <div class="meter-grid">
+            <article class="metric">
+              <span>Peak</span>
+              <strong id="peakMetric">-3.1 dB</strong>
+            </article>
+            <article class="metric">
+              <span>Loudness</span>
+              <strong id="lufsMetric">-13.8 LUFS</strong>
+            </article>
+            <article class="metric">
+              <span>Dynamics</span>
+              <strong id="crestMetric">10.7 dB</strong>
+            </article>
+            <article class="metric">
+              <span>Stereo</span>
+              <strong id="stereoMetric">Balanced</strong>
+            </article>
+          </div>
+
+          <div class="split-view">
+            <section class="notes-panel">
+              <div class="section-title">
+                <p class="eyebrow">Mix agent</p>
+                <h2>Phase 1 notes</h2>
+              </div>
+              <ul id="mixNotesList" class="clean-list">
+                <li>Demo vocal is placed forward with a clean 3 kHz presence lift.</li>
+                <li>Beat pocket is carved around the lead so lyrics stay clear.</li>
+                <li>Upload your stems when ready; the demo session will clear automatically.</li>
+              </ul>
+            </section>
+
+            <section class="chain-panel">
+              <div class="section-title">
+                <p class="eyebrow">Master agent</p>
+                <h2>Phase 2 chain</h2>
+              </div>
+              <ol id="masterChainList" class="chain-list">
+                <li>Streaming target set near -14 LUFS with room for a louder pass.</li>
+                <li>Sub cleanup, light glue, air shelf, and limiter ceiling are staged.</li>
+                <li>Upload a reference track to steer the final tone.</li>
+              </ol>
+            </section>
+          </div>
+        </section>
+      </section>
+      <footer class="app-footer">Powered by Mgosi Music</footer>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
